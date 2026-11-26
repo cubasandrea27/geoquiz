@@ -2,6 +2,9 @@
   publish = "."
   command = "npm install && npm --prefix backend install"
 
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "DB_NAME,DB_PORT,DB_SSL,JWT_EXPIRES_IN,RESET_TOKEN_TTL_MINUTES,RESET_EXPOSE_TOKEN"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
