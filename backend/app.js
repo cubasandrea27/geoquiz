@@ -8,18 +8,16 @@ const allowedOrigins = (process.env.FRONTEND_ORIGIN || '')
   .split(',')
   .map(o => o.trim())
   .filter(Boolean);
-if (process.env.URL && !allowedOrigins.includes(process.env.URL)) {
-  allowedOrigins.push(process.env.URL);
-}
 app.use(cors({
   origin(origin, callback) {
     // Permite llamadas sin origen (curl, health checks), desarrollo local,
-    // el mismo dominio de Netlify y cualquier origen configurado en FRONTEND_ORIGIN.
+    // cualquier subdominio de Netlify cuando FRONTEND_ORIGIN no restringe orígenes,
+    // y cualquier origen configurado en FRONTEND_ORIGIN.
     if (
       !origin ||
       allowedOrigins.length === 0 ||
       allowedOrigins.includes(origin) ||
-      (process.env.NETLIFY === 'true' && origin.endsWith('.netlify.app'))
+      origin.endsWith('.netlify.app')
     ) {
       return callback(null, true);
     }
