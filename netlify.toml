@@ -1,0 +1,19 @@
+[build]
+  publish = "."
+  command = "npm install && npm --prefix backend install"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/backend/*"
+  to = "/index.html"
+  status = 404
+  force = true

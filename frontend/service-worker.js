@@ -1,4 +1,4 @@
-const CACHE = 'geoquiz-v8';
+const CACHE = 'geoquiz-v10';
 const ASSETS = [
   '../',
   '../pages/mobile.html',

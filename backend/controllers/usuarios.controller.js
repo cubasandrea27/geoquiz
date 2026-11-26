@@ -1,5 +1,5 @@
 const pool = require('../utils/db');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 
 async function list(req, res) {
   try {

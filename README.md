@@ -110,9 +110,15 @@ DB_USER=root
 DB_PASSWORD=
 
 PORT=3001
-JWT_SECRET=geoquiz2026
+JWT_SECRET=usar_un_secreto_aleatorio_de_al_menos_32_caracteres
 JWT_EXPIRES_IN=8h
+RESET_TOKEN_TTL_MINUTES=30
+RESET_EXPOSE_TOKEN=false
 ```
+
+Los inicios de sesión de alumnos y docentes devuelven un JWT de tipo `Bearer`.
+El frontend lo envía en `Authorization: Bearer <token>` para acceder a las rutas
+protegidas. En producción, `JWT_SECRET` debe tener al menos 32 caracteres.
 
 ## Probar desde el celular (ngrok)
 
@@ -304,7 +310,12 @@ POST /api/recuperacion/restablecer
 { "token": "token-recibido", "nuevaPassword": "nueva-clave" }
 ```
 
-Los tokens vencen según `RESET_TOKEN_TTL_MINUTES` y solo pueden utilizarse una vez. Para pruebas locales se puede activar `RESET_EXPOSE_TOKEN=true`; no debe activarse en producción sin integrar un servicio de correo.
+Los tokens tienen 64 caracteres, se almacenan hasheados en la base, vencen según
+`RESET_TOKEN_TTL_MINUTES` y solo pueden utilizarse una vez. La pantalla
+`frontend/pages/contra.html` permite solicitarlo y establecer la nueva contraseña.
+Para pruebas locales se puede activar `RESET_EXPOSE_TOKEN=true`, que completa el
+token automáticamente en el formulario. Nunca debe activarse en producción: allí
+el token debe enviarse por email u otro canal privado.
 
 ## Credenciales de prueba
 

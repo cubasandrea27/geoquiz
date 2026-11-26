@@ -1,5 +1,5 @@
 const pool    = require('../utils/db');
-const bcrypt  = require('bcrypt');
+const bcrypt  = require('bcryptjs');
 const { signToken } = require('../utils/jwt');
 
 async function register(req, res) {
@@ -41,7 +41,14 @@ async function login(req, res) {
     const token = signToken(
       { id: alumno.id, rol: 'alumno' },
     );
-    res.json({ token, nombre: alumno.nombre, rol: 'alumno', id: alumno.id });
+    res.json({
+      token,
+      tokenType: 'Bearer',
+      expiresIn: process.env.JWT_EXPIRES_IN || '8h',
+      nombre: alumno.nombre,
+      rol: 'alumno',
+      id: alumno.id
+    });
   } catch (err) {
     console.error('Login alumno error:', err);
     res.status(500).json({ error: 'No se pudo iniciar sesión. Revisá la conexión con la base de datos.' });

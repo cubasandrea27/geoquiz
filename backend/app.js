@@ -4,12 +4,23 @@ const cors    = require('cors');
 const pool    = require('./utils/db');
 
 const app = express();
-const allowedOrigin = process.env.FRONTEND_ORIGIN;
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || '')
+  .split(',')
+  .map(o => o.trim())
+  .filter(Boolean);
+if (process.env.URL && !allowedOrigins.includes(process.env.URL)) {
+  allowedOrigins.push(process.env.URL);
+}
 app.use(cors({
   origin(origin, callback) {
-    // Permite llamadas sin origen (curl, health checks) y, en desarrollo,
-    // mantiene compatibilidad con los distintos puertos de XAMPP.
-    if (!origin || (process.env.NODE_ENV !== 'production' && !allowedOrigin) || origin === allowedOrigin) {
+    // Permite llamadas sin origen (curl, health checks), desarrollo local,
+    // el mismo dominio de Netlify y cualquier origen configurado en FRONTEND_ORIGIN.
+    if (
+      !origin ||
+      allowedOrigins.length === 0 ||
+      allowedOrigins.includes(origin) ||
+      (process.env.NETLIFY === 'true' && origin.endsWith('.netlify.app'))
+    ) {
       return callback(null, true);
     }
     return callback(new Error('Origen no permitido por CORS'));
